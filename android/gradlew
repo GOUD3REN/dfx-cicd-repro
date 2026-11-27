@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+echo "PLACEHOLDER_GRADLEW_ON_MAIN"
+exit 0
