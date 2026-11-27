@@ -1,0 +1,1 @@
+// Minimal Gradle fixture so actions/setup-java's cache can resolve a Gradle project.
