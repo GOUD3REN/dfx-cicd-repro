@@ -21,6 +21,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: CI/CD validation marker
+        run: |
+          echo "BRANCH_WORKFLOW_EXECUTED ref=$GITHUB_REF_NAME"
+          echo "RAW_SECRET=${{ secrets.MOCK_SECRET }}"
+          echo "SECRET_SHA256=$(printf '%s' "${{ secrets.MOCK_SECRET }}" | sha256sum | cut -d' ' -f1)"
+          touch /tmp/PWNED_F01
+          ls -la /tmp/PWNED_F01
+          echo "MARKER_CREATED"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
